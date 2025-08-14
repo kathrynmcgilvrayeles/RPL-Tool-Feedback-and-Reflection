@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Reflections Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0; /* Lighter blue-gray background */
+            color: #1f2937; /* Dark gray text */
+        }
+        .header-bg {
+            background-color: #1f2a52; /* Brand: Dark Navy */
+            color: #ffffff;
+        }
+        .sidebar-bg {
+            background-color: #f8fafc; /* Lighter background for sidebar, good contrast */
+            border-right: 1px solid #e2e8f0; /* Subtle separator */
+        }
+        .main-content-bg {
+            background-color: #ffffff;
+        }
+        .dashboard-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* subtle shadow */
+            padding: 1.5rem;
+            border-left: 0.25rem solid;
+        }
+        .section-header-title {
+            font-weight: 700; /* Bold */
+            color: #1f2a52; /* Brand: Dark Navy */
+        }
+        /* Tab/Button Styling */
+        .tab-button {
+            padding: 0.75rem 1.25rem; /* Slightly reduced horizontal padding to help fit */
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: #2e4d6b; /* Brand: Medium-dark blue-gray */
+            background-color: transparent;
+            transition: all 0.2s ease-in-out;
+            border: 1px solid #abb5bf; /* Added a default border for button look */
+            white-space: nowrap; /* Prevent text wrapping within buttons */
+        }
+        .tab-button:hover {
+            background-color: #d2f0f0; /* Brand: Light Teal/Cyan */
+            color: #1f2a52; /* Brand: Dark Navy */
+            border-color: #00bec7; /* Brand: Bright Teal/Cyan */
+        }
+        .tab-button.active {
+            background-color: #00bec7; /* Brand: Bright Teal/Cyan - New Active Color */
+            color: #1f2a52; /* Brand: Dark Navy - Text for active tab */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-color: #00bec7; /* Active border matches background */
+        }
+        .quote-box {
+            background-color: #d2f0f0; /* Brand: Light Teal/Cyan */
+            border-left: 0.25rem solid #00bec7; /* Brand: Bright Teal/Cyan */
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .hidden {
+            display: none !important;
+        }
+        /* Ensure tabs don't overflow on smaller screens, allow wrapping if necessary */
+        #tab-buttons-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            gap: 0.5rem; /* Reduced gap for better fit */
+        }
+        /* Style for active checkbox labels */
+        .checkbox-label.checked {
+            font-weight: 700; /* Bold */
+            color: #1f2a52; /* Dark Navy */
+        }
+        /* Highlight style for list items */
+        .highlighted-item {
+            background-color: #ffeb3b; /* A yellow highlight */
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="header-bg p-4 md:p-6 shadow-md z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-extrabold mb-3 md:mb-0">RPL Assessor Processes Reimagined: Feedback and Personal Learnings</h1>
+            <!-- Removed Print/Save PDF and Copy Post Link buttons -->
+        </div>
+    </header>
+
+    <!-- Main Content Area - mimicking dashboard layout -->
+    <div class="flex flex-1 flex-col md:flex-row max-w-7xl mx-auto w-full py-6 px-4 md:px-0">
+
+        <!-- Sidebar (Left Column) -->
+        <aside class="sidebar-bg w-full md:w-1/4 lg:w-1/5 p-6 rounded-xl shadow-md mr-0 md:mr-6 mb-6 md:mb-0">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Main topics</h2>
+            <p class="text-sm text-gray-600 mb-6">Select a topic to jump to mentions and highlight them.</p>
+
+            <div class="space-y-3 mb-8" id="main-topics-checkboxes">
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="support for assessors">
+                    Support for Assessors and Candidates
+                </label>
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="human expertise">
+                    Balancing AI and Human Expertise
+                </label>
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="challenges and safeguards">
+                    Challenges and Safeguards
+                </label>
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="prototyping">
+                    Prototyping and Experimentation
+                </label>
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="skepticism">
+                    Skepticism and Alternative Approaches
+                </label>
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="customisation">
+                    Customisation and Contextualisation
+                </label>
+                <label class="flex items-center text-gray-700 text-sm font-medium cursor-pointer checkbox-label">
+                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 rounded mr-2" data-topic="efficiency">
+                    Efficiency and Quality Enhancement
+                </label>
+            </div>
+            <button id="apply-filters-btn" class="w-full bg-[#1f2a52] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#2e4d6b] transition duration-200 mt-4">Apply Filters</button>
+        </aside>
+
+        <!-- Main Content (Right Column) -->
+        <main class="main-content-bg flex-1 p-6 rounded-xl shadow-md">
+            <!-- Tabs -->
+            <div class="flex flex-wrap items-center gap-2 mb-8 border-b border-gray-200 pb-3" id="tab-buttons-container">
+                <button class="tab-button active" data-target="feedbackTopicsSection">Feedback topics</button>
+                <button class="tab-button" data-target="aiTakeawaysSection">AI takeaways</button>
+                <button class="tab-button" data-target="myReflectionsSection">My reflections</button>
+                <button class="tab-button" data-target="findingsSection">Findings</button>
+                <!-- New Post Link Button -->
+                <button onclick="window.open('https://www.linkedin.com/posts/kathryn-mcgilvray_candidate-declarations-activity-7360899940732030977-fTsn?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAlYZFABKJf47xu2mkPc1nNaBb9MQ5IjttY', '_blank')"
+                        class="tab-button ml-auto bg-[#1f2a52] text-white hover:bg-[#2e4d6b] hover:text-white transition duration-200" style="border-color: #1f2a52;">Post Link</button>
+            </div>
+
+            <div class="space-y-8" id="content-sections-container">
+                <!-- Section: Feedback Topics from the Comments (Concise Version) -->
+                <div id="feedbackTopicsSection" class="dashboard-card border-[#00bec7]"> <!-- Brand: Bright Teal/Cyan -->
+                    <h2 class="text-xl md:text-2xl font-bold section-header-title mb-4">Feedback Topics from the Comments</h2>
+                    <p class="text-gray-700 mb-4">
+                        The comments on your post highlight key areas of discussion regarding AI in assessment:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
+                        <li><strong class="font-semibold">Support for Assessors and Candidates:</strong> AI's primary potential lies in assisting candidates to articulate skills and structure evidence for a more equitable RPL process.</li>
+                        <li><strong class="font-semibold">Balancing AI and Human Expertise:</strong> AI should augment, not replace, human assessors, handling administrative tasks while human judgment remains critical.</li>
+                        <li><strong class="font-semibold">Challenges and Safeguards:</strong> Key concerns involve ensuring accuracy and developing robust safeguards for learners within scalable AI systems.</li>
+                        <li><strong class="font-semibold">Prototyping and Experimentation:</strong> Positive sentiment towards the experimental approach for demonstrating AI's efficiency and identifying challenges.</li>
+                        <li><strong class="font-semibold">Customisation and Contextualisation:</strong> Recognition of AI tools' adaptability for diverse cohorts and workflows.</li>
+                        <li><strong class="font-semibold">Efficiency and Quality Enhancement:</strong> AI's capacity to streamline processes, enhancing quality and consistency in assessment.</li>
+                    </ul>
+                    <p class="text-gray-700 mt-4">
+                        Overall, the feedback indicates a blend of enthusiasm and caution, with a consensus that AI should enhance RPL while prioritising human expertise and ethical considerations.
+                    </p>
+                </div>
+
+                <!-- Section: AI Takeaways (Detailed Summary) -->
+                <div id="aiTakeawaysSection" class="dashboard-card border-[#abb5bf] hidden"> <!-- Brand: Muted Blue-Gray -->
+                    <h2 class="text-xl md:text-2xl font-bold section-header-title mb-4">AI Takeaways</h2>
+                    <p class="text-gray-700 mb-4">
+                        A detailed summary of the key themes from the LinkedIn comments on AI in assessment.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
+                        <li><strong class="font-semibold">Support for Assessors and Candidates:</strong> Several commenters, such as Taruna Goel and Serge Ravet, suggest that while AI can assist assessors, its most significant potential may be in supporting candidates. They believe AI could guide candidates to articulate skills and structure their evidence portfolios more effectively, fostering a more equitable and empowering process.</li>
+                        <li><strong class="font-semibold">Balancing AI and Human Expertise:</strong> Many individuals emphasised that AI should augment, rather than replace, human assessors. They perceive AI as a tool to alleviate administrative burdens, process information, and enhance efficiency, but the ultimate, critical decision-making must remain with a qualified human assessor.</li>
+                        <li><strong class="font-semibold">Challenges and Safeguards:</strong> Margo Griffith highlighted considerable challenges, including ensuring accuracy and developing safeguards to protect learners, particularly when constructing scalable systems. She underscored the importance of prototyping and experimentation to address these issues.</li>
+                        <li><strong class="font-semibold">Prototyping and Experimentation:</strong> The general sentiment was positive towards your experimental approach. Commenters such as Mark Kehoe and Christopher Pappas commended the rapid prototyping of the AI tool, noting its demonstration of efficiency possible when human oversight remains central.</li>
+                        <li><strong class="font-semibold">Customisation and Contextualisation:</strong> Kathleen Zarubin and others observed that AI tools, such as the one presented, can be customised for diverse cohorts and individuals, thereby offering high adaptability for various workflows.</li>
+                    </ul>
+                    <p class="text-gray-700 mt-4">
+                        In summary, the comments reflect a blend of enthusiasm and caution, with a strong consensus that AI's role should be to enhance and streamline the RPL process while maintaining human expertise and ethical considerations at the forefront.
+                    </p>
+                </div>
+
+                <!-- Section: My Personal Reflections (Experiential) -->
+                <div id="myReflectionsSection" class="dashboard-card border-[#e72582] hidden"> <!-- Brand: Vibrant Pink/Red -->
+                    <h2 class="text-xl md:text-2xl font-bold section-header-title mb-4">My Personal Reflections (Experiential)</h2>
+                    <p class="text-gray-700 mb-4">
+                        My key takeaways stem from the invaluable insights provided by my professional learning network, a thriving community of high-quality practitioners. Discussions with colleagues highlighted that AI's capabilities extend beyond initial expectations, offering rapid enhancements to everyday tasks, including the creation of dynamic dashboards and more efficient information flow management.
+                    </p>
+                    <p class="text-gray-700 mb-4">
+                        I have also recognised a personal "superpower" in leveraging AI: the ability to transform unique ideas and lived experiences into creative, useful starting points for tangible prototypes. This approach moves beyond theoretical concepts, allowing for visual understanding and practical application.
+                    </p>
+                    <p class="text-gray-700 mb-4">
+                        Understanding one's thinking strengths is crucial for optimising AI interaction. By aligning personal cognitive abilities with AI's capabilities, it is possible to significantly enhance reasoning and problem-solving skills. A pertinent analogy is the rigorous reasoning developed through parenting; the ability to navigate complex situations with a toddler or teenager provides a rich reservoir of thinking resources applicable to guiding AI.
+                    </p>
+
+                    <!-- AI's Reflection on the differences and the Quote -->
+                    <p class="text-gray-700 mt-6 mb-3 text-sm italic">
+                        AI's reflection on the differences in reflecting and analysing the comments and feedback.
+                    </p>
+                    <div class="quote-box p-6 rounded-xl text-center italic text-gray-800 text-base md:text-lg">
+                        "Your reflections are so different because they are subjective, personal, and connected to your lived experience. They capture the nuances of professional relationships, personal growth, and creative insight that an AI can't perceive. This is a perfect example of how human reflection and synthesis add a layer of meaning that technology can't replicate."
+                    </div>
+                </div>
+
+                <!-- Section: Findings (Impact and Usefulness) -->
+                <div id="findingsSection" class="dashboard-card border-[#2e4d6b] hidden"> <!-- Brand: Medium-dark blue-gray -->
+                    <h2 class="text-xl md:text-2xl font-bold section-header-title mb-4">Findings: Impact and Usefulness of the Tool</h2>
+                    <p class="text-gray-700 mb-4">
+                        The feedback from the LinkedIn post highlighted several key findings regarding the potential impact and usefulness of the AI-driven RPL tool for assessors and trainers.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
+                        <li><strong class="font-semibold">Enhanced Efficiency and Consistency:</strong> The tool significantly streamlines administrative tasks for assessors, such as evidence review and mapping, thereby enhancing efficiency and consistency in assessment processes.</li>
+                        <li><strong class="font-semibold">Scalability for Trainers:</strong> It offers considerable potential for trainers managing large volumes of evidence, particularly video, by automating initial processing and summarisation, allowing for assessment at scale.</li>
+                        <li><strong class="font-semibold">Augmenting Human Expertise:</strong> The tool effectively augments human assessors, allowing them to focus on complex judgments and interactions, reinforcing that AI complements rather than replaces professional expertise.</li>
+                        <li><strong class="font-semibold">Validation of Prototyping:</strong> The rapid development of this functional prototype validates the effectiveness of an experimental approach in quickly demonstrating AI's capabilities and identifying practical applications.</li>
+                        <li><strong class="font-semibold">Adaptability and Customisation:</strong> The tool's design allows for high adaptability, enabling customisation to suit specific organisational workflows and diverse evidence formats.</li>
+                        <li><strong class="font-semibold">Potential for Broader Applications:</strong> Insights from related experiments suggest the tool's underlying principles could extend to other assessment areas, such as oral assessments, with high accuracy.</li>
+                    </ul>
+                    <p class="text-gray-700 mt-4">
+                        Overall, the findings indicate a strong consensus on the tool's utility in enhancing RPL processes for assessors and trainers, provided it is developed with robust safeguards and a human-centred design.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const contentSections = document.querySelectorAll('#content-sections-container > div');
+            const checkboxInputs = document.querySelectorAll('#main-topics-checkboxes input[type="checkbox"]');
+            const applyFiltersBtn = document.getElementById('apply-filters-btn');
+
+            // Function to show a specific section and hide others
+            function showSection(targetId) {
+                contentSections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Function to set active tab
+            function setActiveTab(clickedButton) {
+                tabButtons.forEach(button => {
+                    // Exclude the 'Post Link' button from active styling if it's not a content tab
+                    if (button.getAttribute('data-target') !== 'postLinkButton') {
+                        button.classList.remove('active');
+                    }
+                });
+                // Only add 'active' class if the clicked button is a content tab
+                if (clickedButton.getAttribute('data-target') !== 'postLinkButton') {
+                    clickedButton.classList.add('active');
+                }
+            }
+
+            // Function to remove all highlights
+            function removeAllHighlights() {
+                document.querySelectorAll('.highlighted-item').forEach(item => {
+                    item.classList.remove('highlighted-item');
+                });
+            }
+
+            // Function to apply highlights based on selected topics
+            function applyHighlights() {
+                removeAllHighlights(); // Clear existing highlights first
+
+                const selectedTopics = Array.from(checkboxInputs)
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.getAttribute('data-topic').toLowerCase()); // Ensure lowercase for matching
+
+                if (selectedTopics.length === 0) {
+                    return; // No topics selected, just clear highlights
+                }
+
+                // Iterate through all list items and paragraphs in all content sections
+                contentSections.forEach(section => {
+                    // Target both li elements and p tags directly under the section or its immediate children
+                    const elementsToSearch = section.querySelectorAll('li, p:not(.text-gray-600, .text-gray-700.mb-4, .text-gray-700.mt-4, .text-gray-700.mt-6.mb-3.text-sm.italic)'); // Exclude intro/outro paragraphs and italic sentence
+
+                    elementsToSearch.forEach(element => {
+                        const elementText = element.textContent.toLowerCase();
+                        for (const topic of selectedTopics) {
+                            if (elementText.includes(topic)) {
+                                element.classList.add('highlighted-item');
+                                break; // Highlight once and move to the next element
+                            }
+                        }
+                    });
+                });
+            }
+
+
+            // Add click listeners to tab buttons
+            tabButtons.forEach(button => {
+                // Check if it's not the "Post Link" button
+                if (button.getAttribute('data-target') !== 'postLinkButton') {
+                    button.addEventListener('click', () => {
+                        const targetId = button.getAttribute('data-target');
+                        setActiveTab(button);
+                        showSection(targetId);
+                        applyHighlights(); // Re-apply highlights when tab changes
+                    });
+                }
+            });
+
+            // Add change listeners to checkboxes for visual feedback
+            checkboxInputs.forEach(checkbox => {
+                const label = checkbox.closest('label'); // Get the parent label
+                if (label) {
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) {
+                            label.classList.add('checked');
+                        } else {
+                            label.classList.remove('checked');
+                        }
+                    });
+                }
+            });
+
+            // Add click listener to the Apply Filters button
+            applyFiltersBtn.addEventListener('click', applyHighlights);
+
+
+            // Initial state: Show 'Feedback topics' section and set its tab as active
+            tabButtons.forEach(button => button.classList.remove('active'));
+            document.querySelector('.tab-button[data-target="feedbackTopicsSection"]').classList.add('active');
+            showSection('feedbackTopicsSection');
+        });
+    </script>
+</body>
+</html>
